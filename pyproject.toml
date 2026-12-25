@@ -18,7 +18,9 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Image Processing",
 ]
 dependencies = [
-    "torch>=2.2",
+    # torch 2.16 removed torch.jit.interface, which MONAI (<=1.6.2) still uses
+    # at import time. Lift the cap once a MONAI release supports torch 2.16.
+    "torch>=2.2,<2.16",
     "pytorch-lightning>=2.2",
     "monai>=1.4",
     "bioio>=1.5",
